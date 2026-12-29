@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Library Dashboard</title>
+
+</head>
+
+
+<body>
+
+    <h1>LIBRARY DASHBOARD</h1>
+
+    <hr>
+
+
+    <!-- ========================= -->
+    <!-- STATISTICS -->
+    <!-- ========================= -->
+
+    <h2>Library Statistics</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+
+            <th>Total Books</th>
+
+            <th>Available</th>
+
+            <th>Issued</th>
+
+            <th>Members</th>
+
+            <th>Overdue</th>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                {{ total_books }}
+            </td>
+
+            <td>
+                {{ available_books }}
+            </td>
+
+            <td>
+                {{ issued_books }}
+            </td>
+
+            <td>
+                {{ total_members }}
+            </td>
+
+            <td>
+                {{ overdue_books }}
+            </td>
+
+        </tr>
+
+    </table>
+
+
+    <hr>
+
+
+    <!-- ========================= -->
+    <!-- RECENT TRANSACTIONS -->
+    <!-- ========================= -->
+
+    <h2>Recent Transactions</h2>
+
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+
+            <th>Member</th>
+
+            <th>Book</th>
+
+            <th>Issue Date</th>
+
+            <th>Due Date</th>
+
+            <th>Status</th>
+
+        </tr>
+
+
+        {% for transaction in recent_transactions %}
+
+        <tr>
+
+            <td>
+                {{ transaction.member.name }}
+            </td>
+
+            <td>
+                {{ transaction.book.title }}
+            </td>
+
+            <td>
+                {{ transaction.issue_date }}
+            </td>
+
+            <td>
+                {{ transaction.due_date }}
+            </td>
+
+            <td>
+                {{ transaction.status }}
+            </td>
+
+        </tr>
+
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="5">
+                No transactions yet.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <br>
+
+
+    <a href="{% url 'book_list' %}">
+        Back to Books
+    </a>
+
+
+</body>
+
+</html>

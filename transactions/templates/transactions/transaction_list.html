@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Transactions</title>
+
+</head>
+
+<body>
+
+    <h1>Library Transactions</h1>
+
+    <a href="{% url 'transaction_create' %}">
+        Issue New Book
+    </a>
+
+    <hr>
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <p>
+                {{ message }}
+            </p>
+
+        {% endfor %}
+
+        <hr>
+
+    {% endif %}
+
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+
+            <tr>
+                <th>Transaction ID</th>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Return Date</th>
+                <th>Fine</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>
+                        {{ transaction.id }}
+                    </td>
+
+                    <td>
+                        {{ transaction.book.title }}
+                    </td>
+
+                    <td>
+                        {{ transaction.member.name }}
+                    </td>
+
+                    <td>
+                        {{ transaction.issue_date }}
+                    </td>
+
+                    <td>
+                        {{ transaction.due_date }}
+                    </td>
+
+                    <td>
+                        {{ transaction.status }}
+                    </td>
+
+                    <td>
+
+                        {% if transaction.return_date %}
+                            {{ transaction.return_date }}
+                        {% else %}
+                            -
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        Rs. {{ transaction.fine }}
+                    </td>
+
+                    <td>
+
+                        {% if transaction.status == "Issued" %}
+
+                            <a href="{% url 'transaction_return' transaction.id %}">
+                                Return Book
+                            </a>
+
+                        {% else %}
+
+                            Book Returned
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="9">
+                        No transactions found.
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>

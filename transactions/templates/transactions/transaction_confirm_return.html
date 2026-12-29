@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Return Book</title>
+
+</head>
+
+<body>
+
+    <h1>Return Book</h1>
+
+    <p>
+        Are you sure you want to return:
+    </p>
+
+    <h3>
+        {{ transaction.book.title }}
+    </h3>
+
+    <p>
+        Borrowed by:
+        {{ transaction.member.name }}
+    </p>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit">
+            Yes, Return Book
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'transaction_list' %}">
+        Cancel
+    </a>
+
+</body>
+
+</html>

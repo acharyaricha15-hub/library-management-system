@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Members</title>
+
+</head>
+
+<body>
+
+    <h1>Library Members</h1>
+
+    <a href="{% url 'member_create' %}">
+        Add Member
+    </a>
+
+    <hr>
+
+    {% for member in members %}
+
+        <h3>{{ member.name }}</h3>
+
+        <p>Email: {{ member.email }}</p>
+
+        <p>Phone: {{ member.phone }}</p>
+
+        <p>Address: {{ member.address }}</p>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No members found.</p>
+
+    {% endfor %}
+
+</body>
+
+</html>

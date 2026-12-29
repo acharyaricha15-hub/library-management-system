@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Issue Book</title>
+
+</head>
+
+<body>
+
+    <h1>Issue Book</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <p>
+            {{ form.book.label_tag }}
+            {{ form.book }}
+
+            {% for error in form.book.errors %}
+                <br>
+                <span>{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.member.label_tag }}
+            {{ form.member }}
+
+            {% for error in form.member.errors %}
+                <br>
+                <span>{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.due_date.label_tag }}
+            {{ form.due_date }}
+
+            {% for error in form.due_date.errors %}
+                <br>
+                <span>{{ error }}</span>
+            {% endfor %}
+        </p>
+
+        <button type="submit">
+            Issue Book
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'transaction_list' %}">
+        Back to Transactions
+    </a>
+
+</body>
+
+</html>
